@@ -1,1 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Initializing...</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: black;
+      color: #00ff66;
+      font-family: monospace;
+      overflow: hidden;
+    }
+
+    /* Matrix background */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .terminal {
+      position: relative;
+      z-index: 1;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    @media (min-width: 768px) {
+      .terminal { font-size: 15px; padding: 24px; }
+    }
+
+    .blink {
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .reveal {
+      color: #aaa;
+      margin-top: 16px;
+      border-top: 1px solid #333;
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="terminal" id="terminal"></div>
+
+<script>
+  /* MATRIX EFFECT */
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const letters = 'アカサタナハマヤラワ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const fontSize = 14;
+  let columns = Math.floor(canvas.width / fontSize);
+  let drops = Array(columns).fill(1);
+
+  function drawMatrix() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#00ff66';
+    ctx.font = fontSize + 'px monospace';
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters.charAt(Math.floor(Math.random() * letters.length));
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  setInterval(drawMatrix, 50);
+
+  /* TERMINAL TEXT */
+  const lines = [
+    'Boot sequence initiated...',
+    'Loading kernel modules...',
+    'Mounting virtual filesystem...',
+    'Establishing encrypted tunnel ██████████ 100%',
+    'Connecting to remote node...',
+    'Handshake accepted.',
+    'Scanning open ports...',
+    '22/tcp   open  ssh',
+    '80/tcp   open  http',
+    '443/tcp  open  https',
+    '8080/tcp open  proxy',
+    'Injecting payload into memory...',
+    'Payload checksum verified.',
+    'Enumerating users...',
+    'Privilege level: USER',
+    'Attempting escalation...',
+    'Privilege level: ROOT',
+    'Access granted.',
+    'Dumping environment variables...',
+    'Compressing data blocks...',
+    '████████████████████████████████████',
+    'Uploading packets...',
+    '████████████████████████████████████',
+    'Operation running...',
+    'Please wait...',
+    'Do not close this window.'
+  ];
+
+  const reveal = [
+    '',
+    '--------------------------------',
+    'LOL. Relax.',
+    'This is a FAKE hacker terminal animation.',
+    'Nothing was accessed.',
+    'Nothing was hacked.',
+    '',
+    'If this scared you for even a moment —',
+    'that is exactly why random links are dangerous 😈'
+  ];
+
+  const terminal = document.getElementById('terminal');
+  let i = 0;
+
+  function typeLine() {
+    if (i < lines.length) {
+      terminal.innerHTML += lines[i] + '\n';
+      i++;
+      setTimeout(typeLine, Math.random() * 600 + 400);
+    } else {
+      setTimeout(() => {
+        reveal.forEach(line => terminal.innerHTML += line + '\n');
+        terminal.innerHTML += '\n> <span class="blink">█</span>';
+      }, 8000); // delayed reveal
+    }
+  }
+
+  typeLine();
+</script>
+
+</body>
+</html>
 
